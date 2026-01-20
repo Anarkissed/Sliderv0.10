@@ -1,4 +1,5 @@
 #include "Motor.h"
+#include <TMCStepper.h>
 
 void Motor::begin(const Settings& s) {
   pinMode((int)PIN_TMC_STEP, OUTPUT);
@@ -67,7 +68,7 @@ void Motor::applyStallConfig(uint8_t sgthrs) {
   _driver->SGTHRS(sgthrs);
 }
 
-HomeResult Motor::homeBothEnds(uint8_t sgthrs, uint16_t sgResultStall) {
+HomeResult Motor::homeBothEnds(uint8_t sgthrs, int sgResultStall) {
   HomeResult r;
   if (!_driver) return r;
 
